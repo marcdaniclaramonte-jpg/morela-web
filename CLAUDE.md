@@ -11,6 +11,8 @@ Web de la clínica estética de Paula Pastor (Vila-real - Castellón). Dominio: 
 ## Estructura
 ```
 index.html                 Home (hero, sobre mí, servicios en acordeón, galería, reseñas, contacto)
+servicios/*.html           Páginas de cada categoría y tratamiento (GENERADAS, no editar a mano)
+tools/servicios.py         Generador de servicios: textos, fotos y enlaces de todos los servicios
 blog/index.html            Índice del blog
 blog/*.html                Artículos (3)
 aviso-legal.html
@@ -19,6 +21,15 @@ robots.txt / sitemap.xml   SEO — añadir al sitemap cada página nueva
 googlec7cc2a79253ac666.html  Verificación de Google Search Console. NO BORRAR.
 *.jpg / *.jpeg / *.mp4     Imágenes y vídeos, todos en la raíz
 ```
+
+## Servicios (fichas apiladas + páginas)
+- Todo el contenido de servicios está en la lista `CATS` de `tools/servicios.py`.
+- Para cambiar un texto, foto o añadir un tratamiento: editar `tools/servicios.py` y ejecutar
+  `python3 tools/servicios.py` desde la raíz. Reescribe las fichas de `index.html` (entre
+  `<!-- SERVICIOS:INICIO -->` y `<!-- SERVICIOS:FIN -->`), las páginas `servicios/*.html` y
+  las URLs de servicios del `sitemap.xml`. Solo usa Python estándar; Vercel no ejecuta nada.
+- El CSS/JS de las fichas de la home está en `index.html` (bloque "SERVICIOS: fichas apiladas").
+- Fotos de servicios: `serv-*.jpg` en la raíz.
 
 ## Imágenes y vídeos
 - Todo en la **raíz** del repo (no hay carpeta `assets/`).

@@ -533,248 +533,6 @@
       font-weight: 300;
     }
 
-    /* ===================== SERVICES ===================== */
-    #services { background: var(--cream); }
-    .services-header { max-width: 1200px; margin: 0 auto 4rem; }
-    .services-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 1.5px;
-      max-width: 1200px;
-      margin: 0 auto;
-      background: var(--beige);
-    }
-    /* Acordeón de servicios (el panel se abre DENTRO de cada barra) */
-    .services-accordion {
-      max-width: 1200px;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-    }
-    .acc-item {
-      border: 1px solid rgba(201, 169, 110, 0.28);
-      border-radius: 4px;
-      background: var(--cream);
-      overflow: hidden;
-      transition: box-shadow 0.3s ease;
-    }
-    .acc-item.active { box-shadow: 0 16px 44px rgba(0,0,0,0.08); }
-    .acc-header {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      gap: 1.3rem;
-      padding: 1.5rem 2rem;
-      background: var(--rose);
-      border: none;
-      cursor: pointer;
-      text-align: left;
-      transition: background 0.3s;
-    }
-    .acc-header:hover { background: var(--beige); }
-    .acc-icon { width: 34px; height: 34px; flex-shrink: 0; }
-    .acc-icon svg { width: 100%; height: 100%; stroke: var(--gold); fill: none; stroke-width: 1; }
-    .acc-name {
-      font-family: var(--font-display);
-      font-size: 1.5rem;
-      font-weight: 400;
-      color: var(--dark);
-      margin-bottom: 0.25rem;
-      line-height: 1.15;
-    }
-    .acc-name::first-letter { color: var(--gold); font-style: italic; }
-    .acc-sub {
-      font-family: var(--font-body);
-      font-size: 0.8rem;
-      font-weight: 300;
-      color: var(--text-muted);
-      line-height: 1.5;
-    }
-    .acc-chevron {
-      margin-left: auto;
-      width: 38px; height: 38px;
-      border-radius: 50%;
-      background: var(--gold);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      transition: transform 0.35s ease, background 0.3s;
-    }
-    .acc-header:hover .acc-chevron { background: var(--gold-light); }
-    .acc-item.active .acc-chevron { transform: rotate(180deg); }
-    .acc-chevron svg { width: 14px; height: 14px; stroke: var(--cream); fill: none; stroke-width: 2; }
-
-    /* Panel de subservicios dentro del acordeón */
-    .subservices-panel {
-      display: none;
-      padding: 1.8rem 2rem 2rem;
-      border-top: 1px solid rgba(201, 169, 110, 0.2);
-    }
-    .acc-item.active .subservices-panel { display: block; animation: fadeUp 0.45s ease; }
-    .sub-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
-      gap: 1.2rem;
-      align-items: start;
-    }
-    .sub-card {
-      background: #fff;
-      border: 1px solid rgba(201, 169, 110, 0.2);
-      border-radius: 4px;
-      overflow: hidden;
-      transition: transform 0.35s ease, box-shadow 0.35s ease;
-    }
-    .sub-card:hover { transform: translateY(-4px); box-shadow: 0 16px 44px rgba(0,0,0,0.09); }
-    .sub-card img {
-      width: 100%;
-      height: auto; /* foto completa en su proporción, sin recortes */
-      display: block;
-    }
-    .sub-photo-soon {
-      width: 100%;
-      aspect-ratio: 4/3;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: var(--rose);
-      color: var(--gold);
-      font-family: var(--font-display);
-      font-style: italic;
-      font-size: 1.15rem;
-    }
-    /* Vídeo dentro de una tarjeta de subservicio (completo, sin recortes) */
-    .sub-card video {
-      width: 100%;
-      height: auto;
-      display: block;
-    }
-    /* Tarjeta antes / después: dos fotos lado a lado, ocupa doble ancho */
-    .sub-card.ba-card { grid-column: span 2; }
-    .ba {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 2px;
-      background: rgba(201, 169, 110, 0.25);
-    }
-    .ba figure { position: relative; margin: 0; }
-    .ba figure img { width: 100%; height: auto; display: block; }
-    .ba figcaption {
-      position: absolute;
-      left: 10px; bottom: 10px;
-      padding: 0.3rem 0.75rem;
-      border-radius: 20px;
-      font-family: var(--font-body);
-      font-size: 0.62rem;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--cream);
-      background: rgba(26, 26, 24, 0.6);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
-    }
-    .ba figure:last-child figcaption { background: var(--gold); color: var(--dark); }
-    .sub-body { padding: 1.1rem 1.2rem 1.3rem; }
-    .sub-name {
-      font-family: var(--font-display);
-      font-size: 1.18rem;
-      font-weight: 400;
-      color: var(--dark);
-      margin-bottom: 0.4rem;
-      line-height: 1.2;
-    }
-    .sub-desc {
-      font-size: 0.78rem;
-      font-weight: 300;
-      color: var(--text-muted);
-      line-height: 1.6;
-    }
-    .panel-cta { text-align: center; margin-top: 1.8rem; }
-    .service-card {
-      background: var(--cream);
-      padding: 3rem 2.5rem;
-      position: relative;
-      overflow: hidden;
-      transition: transform 0.4s ease, box-shadow 0.4s ease;
-      cursor: pointer;
-    }
-    .service-card::after {
-      content: '';
-      position: absolute;
-      bottom: 0; left: 0;
-      width: 0; height: 2px;
-      background: var(--gold);
-      transition: width 0.4s ease;
-    }
-    .service-card:hover { transform: translateY(-4px); box-shadow: 0 20px 60px rgba(0,0,0,0.08); }
-    .service-card:hover::after { width: 100%; }
-    /* Tarjeta con vídeo de fondo */
-    .service-card.has-video { min-height: 360px; display: flex; flex-direction: column; justify-content: flex-end; }
-    .service-card.has-video .service-icon { margin-bottom: auto; }
-    .card-video {
-      position: absolute; inset: 0; width: 100%; height: 100%;
-      object-fit: cover; z-index: 0;
-    }
-    .service-card.has-video::before {
-      content: ''; position: absolute; inset: 0; z-index: 1;
-      background: linear-gradient(to top, rgba(26,26,24,0.94) 0%, rgba(26,26,24,0.6) 45%, rgba(26,26,24,0.42) 100%);
-    }
-    .service-card.has-video > *:not(.card-video) { position: relative; z-index: 2; }
-    .service-card.has-video .service-name { color: var(--cream); }
-    .service-card.has-video .service-desc { color: rgba(250, 248, 245, 0.85); }
-    .service-card.has-video .service-icon svg { stroke: var(--gold-light); }
-    .service-card.has-video .btn-service { color: var(--gold-light); border-bottom-color: var(--gold-light); }
-    .service-card.has-video:hover .service-name { color: #fff; }
-    /* Tarjeta con foto de fondo (servicios) */
-    .service-card.has-photo { min-height: 360px; display: flex; flex-direction: column; justify-content: flex-end; }
-    .service-card.has-photo .service-icon { margin-bottom: auto; }
-    .card-media {
-      position: absolute; inset: 0; width: 100%; height: 100%;
-      object-fit: cover; z-index: 0;
-    }
-    .service-card.has-photo::before {
-      content: ''; position: absolute; inset: 0; z-index: 1;
-      background: linear-gradient(to top, rgba(26,26,24,0.94) 0%, rgba(26,26,24,0.6) 45%, rgba(26,26,24,0.42) 100%);
-    }
-    .service-card.has-photo > *:not(.card-media) { position: relative; z-index: 2; }
-    .service-card.has-photo .service-name { color: var(--cream); }
-    .service-card.has-photo .service-desc { color: rgba(250, 248, 245, 0.85); }
-    .service-card.has-photo .service-icon svg { stroke: var(--gold-light); }
-    .service-card.has-photo .btn-service { color: var(--gold-light); border-bottom-color: var(--gold-light); }
-    .service-card.has-photo:hover .service-name { color: #fff; }
-    .service-icon {
-      width: 40px; height: 40px;
-      margin-bottom: 2rem;
-      color: var(--gold);
-    }
-    .service-icon svg { width: 100%; height: 100%; stroke: var(--gold); fill: none; stroke-width: 1; }
-    .service-name {
-      font-family: var(--font-display);
-      font-size: 1.4rem;
-      font-weight: 300;
-      color: var(--dark);
-      margin-bottom: 0.7rem;
-    }
-    .service-desc {
-      font-size: 0.82rem;
-      color: var(--text-muted);
-      line-height: 1.7;
-      margin-bottom: 1.5rem;
-      font-weight: 300;
-    }
-    .btn-service {
-      display: inline-block;
-      font-size: 0.7rem;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--gold);
-      border-bottom: 1px solid var(--gold);
-      padding-bottom: 2px;
-      transition: letter-spacing 0.3s;
-    }
-    .btn-service:hover { letter-spacing: 0.25em; }
-
     /* ===================== REVIEWS MARQUEE ===================== */
     #reviews {
       background: var(--cream);
@@ -1354,7 +1112,6 @@
       #contact { --cpt: 6rem; --cpx: 2.5rem; padding: 6rem 2.5rem 4rem; }
       nav { padding: 1.5rem 2.5rem; }
       nav.scrolled { padding: 1rem 2.5rem; }
-      .acc-header { padding: 1.3rem 1.5rem; }
       .about-grid { gap: 3rem; }
       .about-image { aspect-ratio: 1/1; }
       .contact-info { gap: 2.5rem; }
@@ -1412,15 +1169,6 @@
       .stat-item:nth-child(2) { border-bottom: 1px solid rgba(201,169,110,0.18); }
       .stat-item:nth-child(3) { border-right: 1px solid rgba(201,169,110,0.18); }
 
-      /* Servicios → 1 columna */
-      .acc-header { padding: 1.1rem 1.2rem; gap: 1rem; }
-      .acc-icon { width: 28px; height: 28px; }
-      .acc-name { font-size: 1.25rem; }
-      .acc-sub { font-size: 0.74rem; }
-      .acc-chevron { width: 32px; height: 32px; }
-      .subservices-panel { padding: 1.4rem 1.2rem 1.6rem; }
-      .sub-grid { grid-template-columns: 1fr 1fr; gap: 0.8rem; }
-
       /* About → 1 columna */
       .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
       /* Móvil: foto más alta para que se vea de la cara hasta el iPad */
@@ -1462,12 +1210,6 @@
       .stat-item { padding: 1.8rem 0.8rem; }
       .stat-number { font-size: 2.3rem; }
       .stat-label { font-size: 0.63rem; letter-spacing: 0.14em; }
-
-      /* Servicios */
-      .service-card { padding: 1.8rem 1.4rem; }
-      .service-icon { margin-bottom: 1.2rem; }
-      .service-name { font-size: 1.2rem; }
-      .service-desc { font-size: 0.8rem; }
 
       .photo-placeholder { min-height: 200px; }
 
@@ -1619,6 +1361,191 @@
     @media (max-width: 480px) {
       #about { padding: 3.2rem 1.2rem 3rem; }
       #about .about-text { font-size: 0.9rem; }
+    }
+
+    /* ===================== SERVICIOS: fichas apiladas ===================== */
+    #services {
+      background:
+        radial-gradient(ellipse 60% 40% at 50% 0%, rgba(201, 169, 110, 0.10), transparent 70%),
+        var(--cream);
+      padding-bottom: 6rem;
+    }
+    .svc-header { max-width: 760px; margin: 0 auto 3.2rem; text-align: center; }
+    .svc-header .gold-line { margin-left: auto; margin-right: auto; }
+    .svc-intro { font-size: 0.92rem; font-weight: 300; color: var(--text-muted); letter-spacing: 0.02em; }
+    .svc-stack {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6vh;
+      padding-bottom: 2vh;
+    }
+    .svc-card {
+      --dim: 0;
+      position: sticky;
+      top: 96px; /* JS lo ajusta según la altura de cada ficha */
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      min-height: min(640px, calc(100vh - 130px));
+      border-radius: 30px;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--fg);
+      box-shadow: 0 -6px 30px rgba(43, 36, 32, 0.06), 0 30px 70px rgba(43, 36, 32, 0.14);
+      transform-origin: 50% 0%;
+      isolation: isolate;
+    }
+    /* Oscurecido suave cuando la siguiente ficha la tapa */
+    .svc-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      background: #1A1A18;
+      opacity: var(--dim);
+      pointer-events: none;
+    }
+    .svc-text {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: clamp(2rem, 4.5vw, 4rem);
+    }
+    .svc-count {
+      font-size: 0.68rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--count);
+    }
+    .svc-title {
+      font-family: var(--font-display);
+      font-weight: 300;
+      font-size: clamp(3rem, 6.6vw, 6.2rem);
+      line-height: 0.95;
+      letter-spacing: -0.01em;
+      margin: 0.7rem 0 1.1rem;
+      color: var(--fg);
+    }
+    .svc-tagline {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: clamp(1.25rem, 2vw, 1.6rem);
+      color: var(--count);
+      margin: -0.4rem 0 1rem;
+    }
+    .svc-desc {
+      font-size: 0.96rem;
+      line-height: 1.75;
+      font-weight: 300;
+      color: var(--muted);
+      max-width: 30em;
+      margin-bottom: 1.6rem;
+    }
+    .svc-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 2rem; }
+    .svc-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      min-height: 38px;
+      padding: 0.5rem 0.95rem;
+      border-radius: 999px;
+      background: var(--chip-bg);
+      border: 1px solid var(--chip-bd);
+      font-size: 0.8rem;
+      color: var(--fg);
+      transition: background 0.3s, transform 0.3s;
+    }
+    .svc-chip svg, .svc-ic svg {
+      fill: none; stroke: currentColor; stroke-width: 1.6;
+      stroke-linecap: round; stroke-linejoin: round;
+    }
+    .svc-chip svg { width: 12px; height: 12px; opacity: 0.7; }
+    .svc-chip:hover { background: var(--chip-hover); transform: translateY(-1px); }
+    .svc-actions { display: flex; flex-wrap: wrap; gap: 0.7rem; }
+    .svc-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.1rem;
+      min-height: 52px;
+      padding: 0.45rem 0.45rem 0.45rem 1.5rem;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      letter-spacing: 0.03em;
+      transition: transform 0.3s, background 0.3s;
+    }
+    .svc-btn:hover { transform: translateY(-2px); }
+    .svc-ic { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; flex-shrink: 0; }
+    .svc-ic svg { width: 16px; height: 16px; }
+    .svc-btn-primary { background: var(--btn-bg); color: var(--btn-fg); }
+    .svc-btn-primary .svc-ic { background: var(--ic-bg); }
+    .svc-btn-secondary { border: 1px solid var(--sec-bd); color: var(--fg); }
+    .svc-btn-secondary .svc-ic { background: var(--sec-ic); }
+    .svc-btn-secondary:hover { background: var(--chip-bg); }
+    .svc-media { position: relative; min-height: 100%; overflow: hidden; }
+    .svc-photo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    /* La foto se funde con el color de la ficha */
+    .svc-media::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: linear-gradient(90deg, var(--bg) 0%, transparent 38%);
+      pointer-events: none;
+    }
+    .svc-badge {
+      position: absolute;
+      top: 1.5rem; right: 1.5rem;
+      z-index: 2;
+      width: 76px; height: 76px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--bg);
+      color: var(--count);
+      border: 1px solid var(--chip-bd);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+    }
+    .svc-badge svg { width: 34px; height: 34px; fill: none; stroke: currentColor; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
+
+    @media (max-width: 1024px) {
+      .svc-card { min-height: min(600px, calc(100vh - 120px)); }
+      .svc-title { font-size: clamp(2.8rem, 7vw, 4.6rem); }
+    }
+    /* Móvil y tablet vertical: foto arriba, texto abajo */
+    @media (max-width: 760px) {
+      #services { padding-bottom: 4rem; }
+      .svc-header { margin-bottom: 2.2rem; }
+      .svc-stack { gap: 4vh; }
+      .svc-card {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto;
+        min-height: 0;
+        border-radius: 24px;
+      }
+      .svc-media { order: -1; min-height: 0; height: clamp(170px, 27vh, 250px); }
+      .svc-media::before { background: linear-gradient(0deg, var(--bg) 0%, transparent 45%); }
+      .svc-text { padding: 0.4rem 1.4rem 1.6rem; }
+      .svc-title { font-size: clamp(2.6rem, 13vw, 3.4rem); margin: 0.4rem 0 0.8rem; }
+      .svc-desc { font-size: 0.88rem; line-height: 1.65; margin-bottom: 1.2rem; }
+      .svc-chips { gap: 0.4rem; margin-bottom: 1.4rem; }
+      .svc-chip { min-height: 36px; padding: 0.45rem 0.8rem; font-size: 0.76rem; }
+      .svc-actions { flex-direction: column; }
+      .svc-btn { width: 100%; }
+      .svc-badge { top: 1rem; right: 1rem; width: 58px; height: 58px; }
+      .svc-badge svg { width: 26px; height: 26px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .svc-card { transform: none !important; }
     }
 
     /* ===================== INTRO (vídeo de entrada) ===================== */
@@ -1819,259 +1746,149 @@
   </div>
 </div>
 
-<!-- SERVICES -->
-<section id="services" role="region">
-  <div class="services-header reveal">
-    <span class="section-label">Tratamientos</span>
-    <h2 class="section-title">Nuestros <span class="accent">Servicios</span></h2>
-    <div class="gold-line"></div>
+<!-- SERVICES: fichas apiladas (se generan con tools/servicios.py) -->
+<section id="services" role="region" aria-labelledby="services-title">
+  <div class="svc-header reveal">
+    <span class="section-label">Servicios</span>
+    <h2 class="section-title" id="services-title">Todo lo que buscas, <span class="accent">en un mismo lugar</span></h2>
+    <p class="svc-intro">Una ficha para cada especialidad. Baja y se irán apilando.</p>
   </div>
-  <div class="services-accordion reveal">
-
-    <!-- 1. MIRADA -->
-    <div class="acc-item">
-      <button class="acc-header" type="button" aria-expanded="false" aria-controls="panel-mirada">
-        <div class="acc-icon" aria-hidden="true">
-          <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
-            <path d="M5 20 Q12 10 20 14 Q28 18 35 10" stroke-linecap="round"/>
-            <path d="M5 24 Q12 14 20 18 Q28 22 35 14" stroke-linecap="round" opacity="0.5"/>
-            <circle cx="20" cy="27" r="5"/>
-          </svg>
-        </div>
-        <div class="acc-titles">
-          <h3 class="acc-name">Mirada</h3>
-          <p class="acc-sub">Lifting, extensiones y laminado de pestañas para abrir, elevar y realzar tus ojos</p>
-        </div>
-        <span class="acc-chevron" aria-hidden="true">
-          <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><path d="M3 6 L8 11 L13 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </span>
-      </button>
-      <div class="subservices-panel" id="panel-mirada">
-        <div class="sub-grid">
-          <div class="sub-card ba-card">
-            <div class="ba">
-              <figure>
-                <img src="lifting-antes.jpg" alt="Pestañas antes del lifting en MORELA clínica estética, Vila-real" loading="lazy" width="900" height="1200">
-                <figcaption>Antes</figcaption>
-              </figure>
-              <figure>
-                <img src="lifting-despues.jpg" alt="Pestañas después del lifting en MORELA clínica estética, Vila-real" loading="lazy" width="900" height="1200">
-                <figcaption>Después</figcaption>
-              </figure>
-            </div>
-            <div class="sub-body">
-              <h4 class="sub-name">Lifting de pestañas</h4>
-              <p class="sub-desc">Eleva y curva tu pestaña natural desde la raíz, con un efecto que dura semanas.</p>
-            </div>
-          </div>
-          <div class="sub-card">
-            <img src="extensiones-pestanas.jpg" alt="Extensiones de pestañas en MORELA clínica estética, Vila-real" loading="lazy" width="900" height="1126">
-            <div class="sub-body">
-              <h4 class="sub-name">Extensiones de pestañas</h4>
-              <p class="sub-desc">Volumen y longitud pelo a pelo, adaptadas a tu morfología y a tu estilo.</p>
-            </div>
-          </div>
-          <div class="sub-card">
-            <div class="sub-photo-soon">Próximamente</div>
-            <div class="sub-body">
-              <h4 class="sub-name">Laminado</h4>
-              <p class="sub-desc">Pestañas ordenadas, nutridas y con efecto ascendente natural.</p>
-            </div>
-          </div>
-        </div>
-        <div class="panel-cta">
-          <a href="https://wa.me/34641579467?text=Hola%20Paula!%20Quiero%20informaci%C3%B3n%20sobre%20extensiones%20de%20pesta%C3%B1as%20%E2%9C%A8" target="_blank" class="btn-outline">Consultar por WhatsApp</a>
+  <div class="svc-stack" id="svcStack">
+    <!-- SERVICIOS:INICIO (generado por tools/servicios.py: no editar a mano) -->
+    <article class="svc-card" data-theme="light" style="--bg:#F2EBE2;--fg:#2B2420;--muted:rgba(43,36,32,0.72);--chip-bg:rgba(43,36,32,0.05);--chip-bd:rgba(43,36,32,0.16);--chip-hover:rgba(43,36,32,0.10);--btn-bg:#2B2420;--btn-fg:#F7F1EA;--ic-bg:rgba(247,241,234,0.16);--sec-bd:rgba(43,36,32,0.28);--sec-ic:rgba(43,36,32,0.08);--count:#A87E3C" aria-labelledby="svc-cejas">
+      <div class="svc-text">
+        <span class="svc-count">1 de 6</span>
+        <h3 class="svc-title" id="svc-cejas">Cejas</h3>
+        <p class="svc-desc">Cada rostro tiene su propia belleza: el objetivo es encontrar el equilibrio entre forma, expresión y naturalidad.</p>
+        <ul class="svc-chips" aria-label="Tratamientos de cejas">
+          <li><a class="svc-chip" href="servicios/laminado-de-cejas.html">Laminado<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li>
+          <li><a class="svc-chip" href="servicios/microblading.html">Microblading<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li>
+          <li><a class="svc-chip" href="servicios/nanopigmentacion-de-cejas.html">Nanopigmentación<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li>
+          <li><a class="svc-chip" href="servicios/powder-brows.html">Powder brows<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li>
+        </ul>
+        <div class="svc-actions">
+          <a class="svc-btn svc-btn-primary" href="https://wa.me/34641579467?text=Hola%20Paula%21%20Me%20gustar%C3%ADa%20reservar%20una%20cita%20de%20cejas%20en%20MORELA%20%E2%9C%A8" target="_blank" rel="noopener">Reservar cejas<span class="svc-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span></a>
+          <a class="svc-btn svc-btn-secondary" href="servicios/cejas.html">Ver cejas<span class="svc-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span></a>
         </div>
       </div>
-    </div>
+      <div class="svc-media">
+        <img class="svc-photo" src="serv-cejas.jpg" alt="Cejas en MORELA clínica estética, Vila-real" width="1400" height="788" loading="lazy" decoding="async" style="object-position:50% 45%">
+        <span class="svc-badge" aria-hidden="true"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14.5c3.2-4.6 9.6-6.6 18-3.2"/><path d="M6 12.4l-.6-1.6M9 11l-.4-1.7M12 10.4l-.1-1.7M15 10.4l.2-1.6M18 10.9l.4-1.5"/></svg></span>
+      </div>
+    </article>
 
-    <!-- 2. MICROPIGMENTACIÓN -->
-    <div class="acc-item">
-      <button class="acc-header" type="button" aria-expanded="false" aria-controls="panel-micro">
-        <div class="acc-icon" aria-hidden="true">
-          <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
-            <path d="M6 18 Q13 9 20 11 Q27 13 34 18" stroke-linecap="round" stroke-width="1.2"/>
-            <path d="M8 22 Q15 14 20 15 Q25 16 32 22" stroke-linecap="round" opacity="0.45"/>
-            <line x1="20" y1="26" x2="20" y2="33" stroke-linecap="round"/>
-            <circle cx="20" cy="7" r="2.5" fill="var(--gold)" stroke="none"/>
-          </svg>
-        </div>
-        <div class="acc-titles">
-          <h3 class="acc-name">Micropigmentación</h3>
-          <p class="acc-sub">Cejas, labios y ojos siempre perfectos con técnicas semipermanentes de precisión</p>
-        </div>
-        <span class="acc-chevron" aria-hidden="true">
-          <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><path d="M3 6 L8 11 L13 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </span>
-      </button>
-      <div class="subservices-panel" id="panel-micro">
-        <div class="sub-grid">
-          <div class="sub-card">
-            <img src="video-cejas-poster.jpg" alt="Micropigmentación de cejas en MORELA clínica estética, Vila-real" loading="lazy">
-            <div class="sub-body">
-              <h4 class="sub-name">Micropigmentación de cejas</h4>
-              <p class="sub-desc">Rellena y da forma a tus cejas con un resultado 100% natural.</p>
-            </div>
-          </div>
-          <div class="sub-card ba-card">
-            <div class="ba">
-              <figure>
-                <img src="microblading-antes.jpg" alt="Cejas antes del microblading en MORELA clínica estética, Vila-real" loading="lazy" width="900" height="1600">
-                <figcaption>Antes</figcaption>
-              </figure>
-              <figure>
-                <img src="microblading-despues.jpg" alt="Cejas después del microblading en MORELA clínica estética, Vila-real" loading="lazy" width="900" height="1600">
-                <figcaption>Después</figcaption>
-              </figure>
-            </div>
-            <div class="sub-body">
-              <h4 class="sub-name">Microblading</h4>
-              <p class="sub-desc">Trazo a trazo, pelo a pelo: el acabado más realista para tus cejas.</p>
-            </div>
-          </div>
-          <div class="sub-card">
-            <div class="sub-photo-soon">Próximamente</div>
-            <div class="sub-body">
-              <h4 class="sub-name">Nano pigmentación de cejas</h4>
-              <p class="sub-desc">Máxima precisión con aguja nano para un resultado ultrafino.</p>
-            </div>
-          </div>
-          <div class="sub-card">
-            <img src="micropigmentacion-labios.jpg" alt="Micropigmentación de labios en MORELA clínica estética, Vila-real" loading="lazy">
-            <div class="sub-body">
-              <h4 class="sub-name">Micropigmentación de labios</h4>
-              <p class="sub-desc">Color y perfilado sin retoques diarios, para una sonrisa perfecta.</p>
-            </div>
-          </div>
-          <div class="sub-card">
-            <img src="micropigmentacion-ojos.jpg" alt="Micropigmentación de ojos en MORELA clínica estética, Vila-real" loading="lazy">
-            <div class="sub-body">
-              <h4 class="sub-name">Micropigmentación de ojos</h4>
-              <p class="sub-desc">Delineado semipermanente que define tu mirada desde que despiertas.</p>
-            </div>
-          </div>
-        </div>
-        <div class="panel-cta">
-          <a href="https://wa.me/34641579467?text=Hola%20Paula!%20Quiero%20informaci%C3%B3n%20sobre%20micropigmentaci%C3%B3n%20de%20cejas%20%E2%9C%A8" target="_blank" class="btn-outline">Consultar por WhatsApp</a>
+    <article class="svc-card" data-theme="dark" style="--bg:#3B312B;--fg:#F6EFE6;--muted:rgba(246,239,230,0.74);--chip-bg:rgba(246,239,230,0.07);--chip-bd:rgba(246,239,230,0.22);--chip-hover:rgba(246,239,230,0.14);--btn-bg:#F6EFE6;--btn-fg:#2B2420;--ic-bg:rgba(43,36,32,0.10);--sec-bd:rgba(246,239,230,0.35);--sec-ic:rgba(246,239,230,0.12);--count:#D9BC8E" aria-labelledby="svc-pestanas">
+      <div class="svc-text">
+        <span class="svc-count">2 de 6</span>
+        <h3 class="svc-title" id="svc-pestanas">Pestañas</h3>
+        <p class="svc-desc">Realzamos tu mirada con la técnica que desees.</p>
+        <ul class="svc-chips" aria-label="Tratamientos de pestañas">
+          <li><a class="svc-chip" href="servicios/extensiones-de-pestanas-clasicas.html">Extensiones clásicas<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li>
+          <li><a class="svc-chip" href="servicios/extensiones-de-pestanas-hibridas.html">Extensiones híbridas<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li>
+          <li><a class="svc-chip" href="servicios/extensiones-de-pestanas-volumen.html">Extensiones de volumen<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li>
+          <li><a class="svc-chip" href="servicios/lifting-de-pestanas.html">Lifting de pestañas<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li>
+        </ul>
+        <div class="svc-actions">
+          <a class="svc-btn svc-btn-primary" href="https://wa.me/34641579467?text=Hola%20Paula%21%20Me%20gustar%C3%ADa%20reservar%20una%20cita%20de%20pesta%C3%B1as%20en%20MORELA%20%E2%9C%A8" target="_blank" rel="noopener">Reservar pestañas<span class="svc-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span></a>
+          <a class="svc-btn svc-btn-secondary" href="servicios/pestanas.html">Ver pestañas<span class="svc-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span></a>
         </div>
       </div>
-    </div>
+      <div class="svc-media">
+        <img class="svc-photo" src="serv-pestanas.jpg" alt="Pestañas en MORELA clínica estética, Vila-real" width="880" height="1100" loading="lazy" decoding="async" style="object-position:50% 40%">
+        <span class="svc-badge" aria-hidden="true"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13c3.8-4.5 14.2-4.5 18 0"/><path d="M6 11.2 4.6 8.8M9 10 8.3 7.3M12 9.6V6.8M15 10l.7-2.7M18 11.2l1.4-2.4"/></svg></span>
+      </div>
+    </article>
 
-    <!-- 3. TRATAMIENTOS FACIALES -->
-    <div class="acc-item">
-      <button class="acc-header" type="button" aria-expanded="false" aria-controls="panel-facial">
-        <div class="acc-icon" aria-hidden="true">
-          <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="20" cy="18" r="11"/>
-            <path d="M14 24 Q20 29 26 24" stroke-linecap="round"/>
-            <circle cx="16" cy="16" r="1.5" fill="var(--gold)" stroke="none"/>
-            <circle cx="24" cy="16" r="1.5" fill="var(--gold)" stroke="none"/>
-            <path d="M28 6 L30 4 M32 10 L34 10 M28 14 L30 16" stroke-linecap="round" opacity="0.5"/>
-          </svg>
-        </div>
-        <div class="acc-titles">
-          <h3 class="acc-name">Tratamientos Faciales</h3>
-          <p class="acc-sub">Piel luminosa y labios con volumen: limpiezas, cabina y aparatología avanzada</p>
-        </div>
-        <span class="acc-chevron" aria-hidden="true">
-          <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><path d="M3 6 L8 11 L13 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </span>
-      </button>
-      <div class="subservices-panel" id="panel-facial">
-        <div class="sub-grid">
-          <div class="sub-card">
-            <div class="sub-photo-soon">Próximamente</div>
-            <div class="sub-body">
-              <h4 class="sub-name">Aumentos labiales</h4>
-              <p class="sub-desc">Volumen natural e hidratación con resultados inmediatos.</p>
-            </div>
-          </div>
-          <div class="sub-card">
-            <img src="fotopeeling.jpeg" alt="Limpieza facial profunda con peeling en MORELA clínica estética, Vila-real" loading="lazy">
-            <div class="sub-body">
-              <h4 class="sub-name">Limpiezas profundas</h4>
-              <p class="sub-desc">Peeling y limpieza en profundidad para una piel renovada.</p>
-            </div>
-          </div>
-          <div class="sub-card">
-            <img src="tratamientos-faciales.jpg" alt="Tratamientos faciales en cabina en MORELA clínica estética, Vila-real" loading="lazy">
-            <div class="sub-body">
-              <h4 class="sub-name">Tratamientos en cabina</h4>
-              <p class="sub-desc">Protocolos personalizados según tu tipo de piel.</p>
-            </div>
-          </div>
-          <div class="sub-card">
-            <div class="sub-photo-soon">Próximamente</div>
-            <div class="sub-body">
-              <h4 class="sub-name">Aparatología</h4>
-              <p class="sub-desc">Tecnología de última generación para resultados visibles.</p>
-            </div>
-          </div>
-        </div>
-        <div class="panel-cta">
-          <a href="https://wa.me/34641579467?text=Hola%20Paula!%20Quiero%20informaci%C3%B3n%20sobre%20tratamientos%20faciales%20%E2%9C%A8" target="_blank" class="btn-outline">Consultar por WhatsApp</a>
+    <article class="svc-card" data-theme="light" style="--bg:#EBDCD5;--fg:#2B2420;--muted:rgba(43,36,32,0.72);--chip-bg:rgba(43,36,32,0.05);--chip-bd:rgba(43,36,32,0.16);--chip-hover:rgba(43,36,32,0.10);--btn-bg:#2B2420;--btn-fg:#F7F1EA;--ic-bg:rgba(247,241,234,0.16);--sec-bd:rgba(43,36,32,0.28);--sec-ic:rgba(43,36,32,0.08);--count:#A87E3C" aria-labelledby="svc-labios">
+      <div class="svc-text">
+        <span class="svc-count">3 de 6</span>
+        <h3 class="svc-title" id="svc-labios">Labios</h3>
+        <p class="svc-desc">Dependiendo del objetivo que desees conseguir, bien sea definir, maquillar o hidratar, tendrás que elegir entre estas técnicas.</p>
+        <ul class="svc-chips" aria-label="Tratamientos de labios">
+          <li><a class="svc-chip" href="servicios/hidratacion-labial.html">Hidratación labial<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li>
+          <li><a class="svc-chip" href="servicios/micropigmentacion-de-labios.html">Color labial<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li>
+        </ul>
+        <div class="svc-actions">
+          <a class="svc-btn svc-btn-primary" href="https://wa.me/34641579467?text=Hola%20Paula%21%20Me%20gustar%C3%ADa%20reservar%20una%20cita%20de%20labios%20en%20MORELA%20%E2%9C%A8" target="_blank" rel="noopener">Reservar labios<span class="svc-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span></a>
+          <a class="svc-btn svc-btn-secondary" href="servicios/labios.html">Ver labios<span class="svc-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span></a>
         </div>
       </div>
-    </div>
+      <div class="svc-media">
+        <img class="svc-photo" src="serv-labios.jpg" alt="Labios en MORELA clínica estética, Vila-real" width="733" height="1100" loading="lazy" decoding="async" style="object-position:50% 50%">
+        <span class="svc-badge" aria-hidden="true"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12c2.3-2.6 4.6-4 6.4-4 1.2 0 1.9.7 2.6.7s1.4-.7 2.6-.7c1.8 0 4.1 1.4 6.4 4-2.6 3.4-5.6 5-9 5s-6.4-1.6-9-5Z"/><path d="M3 12h18"/></svg></span>
+      </div>
+    </article>
 
-    <!-- 4. TRATAMIENTOS CORPORALES -->
-    <div class="acc-item">
-      <button class="acc-header" type="button" aria-expanded="false" aria-controls="panel-corporal">
-        <div class="acc-icon" aria-hidden="true">
-          <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
-            <ellipse cx="20" cy="24" rx="10" ry="12"/>
-            <circle cx="20" cy="9" r="4"/>
-            <line x1="14" y1="17" x2="8" y2="24" stroke-linecap="round"/>
-            <line x1="26" y1="17" x2="32" y2="24" stroke-linecap="round"/>
-          </svg>
-        </div>
-        <div class="acc-titles">
-          <h3 class="acc-name">Tratamientos Corporales</h3>
-          <p class="acc-sub">Cuida tu cuerpo y tu mente: masajes, maderoterapia y tratamientos moldeadores</p>
-        </div>
-        <span class="acc-chevron" aria-hidden="true">
-          <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><path d="M3 6 L8 11 L13 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </span>
-      </button>
-      <div class="subservices-panel" id="panel-corporal">
-        <div class="sub-grid">
-          <div class="sub-card">
-            <div class="sub-photo-soon">Próximamente</div>
-            <div class="sub-body">
-              <h4 class="sub-name">Masajes de cuerpo y alma</h4>
-              <p class="sub-desc">Desconecta y recarga con nuestros rituales de bienestar.</p>
-            </div>
-          </div>
-          <div class="sub-card">
-            <video autoplay muted loop playsinline preload="metadata" poster="video-maderoterapia-poster.jpg" aria-label="Sesión de maderoterapia en MORELA clínica estética, Vila-real">
-              <source src="video-maderoterapia.mp4" type="video/mp4">
-            </video>
-            <div class="sub-body">
-              <h4 class="sub-name">Maderoterapia</h4>
-              <p class="sub-desc">Moldea y tonifica con técnicas naturales de madera.</p>
-            </div>
-          </div>
-          <div class="sub-card">
-            <div class="sub-photo-soon">Próximamente</div>
-            <div class="sub-body">
-              <h4 class="sub-name">Biosphere</h4>
-              <p class="sub-desc">Tratamiento corporal reafirmante y drenante.</p>
-            </div>
-          </div>
-          <div class="sub-card">
-            <div class="sub-photo-soon">Próximamente</div>
-            <div class="sub-body">
-              <h4 class="sub-name">Vela</h4>
-              <p class="sub-desc">Masaje con velas calientes: nutrición e hidratación profunda.</p>
-            </div>
-          </div>
-        </div>
-        <div class="panel-cta">
-          <a href="https://wa.me/34641579467?text=Hola%20Paula!%20Quiero%20informaci%C3%B3n%20sobre%20tratamientos%20corporales%20%E2%9C%A8" target="_blank" class="btn-outline">Consultar por WhatsApp</a>
+    <article class="svc-card" data-theme="dark" style="--bg:#5C4E45;--fg:#F6EFE6;--muted:rgba(246,239,230,0.74);--chip-bg:rgba(246,239,230,0.07);--chip-bd:rgba(246,239,230,0.22);--chip-hover:rgba(246,239,230,0.14);--btn-bg:#F6EFE6;--btn-fg:#2B2420;--ic-bg:rgba(43,36,32,0.10);--sec-bd:rgba(246,239,230,0.35);--sec-ic:rgba(246,239,230,0.12);--count:#D9BC8E" aria-labelledby="svc-ojos">
+      <div class="svc-text">
+        <span class="svc-count">4 de 6</span>
+        <h3 class="svc-title" id="svc-ojos">Ojos</h3>
+        <p class="svc-desc">Dependiendo del objetivo que desees conseguir, bien sea volumen de pestañas, eyeliner sutil o sombreado, tendrás que elegir entre estas técnicas.</p>
+        <ul class="svc-chips" aria-label="Tratamientos de ojos">
+          <li><a class="svc-chip" href="servicios/micropigmentacion-volumen-de-pestanas.html">Volumen de pestañas<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li>
+          <li><a class="svc-chip" href="servicios/eyeliner-sutil.html">Eyeliner sutil<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li>
+          <li><a class="svc-chip" href="servicios/sombreado-de-ojos.html">Sombreado<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li>
+        </ul>
+        <div class="svc-actions">
+          <a class="svc-btn svc-btn-primary" href="https://wa.me/34641579467?text=Hola%20Paula%21%20Me%20gustar%C3%ADa%20reservar%20una%20cita%20de%20ojos%20en%20MORELA%20%E2%9C%A8" target="_blank" rel="noopener">Reservar ojos<span class="svc-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span></a>
+          <a class="svc-btn svc-btn-secondary" href="servicios/ojos.html">Ver ojos<span class="svc-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span></a>
         </div>
       </div>
-    </div>
+      <div class="svc-media">
+        <img class="svc-photo" src="serv-ojos.jpg" alt="Ojos en MORELA clínica estética, Vila-real" width="1072" height="677" loading="lazy" decoding="async" style="object-position:45% 50%">
+        <span class="svc-badge" aria-hidden="true"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 6.5 12 6.5 21.5 12 21.5 12 18 17.5 12 17.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></svg></span>
+      </div>
+    </article>
 
+    <article class="svc-card" data-theme="light" style="--bg:#E7DCCD;--fg:#2B2420;--muted:rgba(43,36,32,0.72);--chip-bg:rgba(43,36,32,0.05);--chip-bd:rgba(43,36,32,0.16);--chip-hover:rgba(43,36,32,0.10);--btn-bg:#2B2420;--btn-fg:#F7F1EA;--ic-bg:rgba(247,241,234,0.16);--sec-bd:rgba(43,36,32,0.28);--sec-ic:rgba(43,36,32,0.08);--count:#A87E3C" aria-labelledby="svc-tratamientos-faciales">
+      <div class="svc-text">
+        <span class="svc-count">5 de 6</span>
+        <h3 class="svc-title" id="svc-tratamientos-faciales">Tratamientos faciales</h3>
+        <p class="svc-desc">Cuidados personalizados que mejoran la salud, la luminosidad y la apariencia de la piel.</p>
+        <ul class="svc-chips" aria-label="Tratamientos de tratamientos faciales">
+          <li><a class="svc-chip" href="servicios/limpieza-facial.html">Limpieza facial<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li>
+          <li><a class="svc-chip" href="servicios/dermapen.html">Dermapen<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li>
+          <li><a class="svc-chip" href="servicios/vapor-de-ozono.html">Vapor de ozono<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li>
+          <li><a class="svc-chip" href="servicios/mascarilla-led.html">Mascarilla LED<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li>
+          <li><a class="svc-chip" href="servicios/radiofrecuencia-indiba.html">Radiofrecuencia<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li>
+          <li><a class="svc-chip" href="servicios/gua-sha.html">Gua sha<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li>
+          <li><a class="svc-chip" href="servicios/dermaplaning.html">Dermaplaning<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li>
+          <li><a class="svc-chip" href="servicios/bonos-faciales.html">Bonos personalizados<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li>
+        </ul>
+        <div class="svc-actions">
+          <a class="svc-btn svc-btn-primary" href="https://wa.me/34641579467?text=Hola%20Paula%21%20Me%20gustar%C3%ADa%20reservar%20una%20cita%20de%20tratamiento%20facial%20en%20MORELA%20%E2%9C%A8" target="_blank" rel="noopener">Reservar tratamiento facial<span class="svc-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span></a>
+          <a class="svc-btn svc-btn-secondary" href="servicios/tratamientos-faciales.html">Ver tratamientos faciales<span class="svc-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span></a>
+        </div>
+      </div>
+      <div class="svc-media">
+        <img class="svc-photo" src="tratamientos-faciales.jpg" alt="Tratamientos faciales en MORELA clínica estética, Vila-real" width="1100" height="825" loading="lazy" decoding="async" style="object-position:40% 40%">
+        <span class="svc-badge" aria-hidden="true"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c4 0 7 3.2 7 7.6 0 5-3.4 10.4-7 10.4S5 15.6 5 10.6C5 6.2 8 3 12 3Z"/><path d="M9.2 10.5h.01M14.8 10.5h.01M9.8 15c1.3 1 3.1 1 4.4 0"/></svg></span>
+      </div>
+    </article>
+
+    <article class="svc-card" data-theme="dark" style="--bg:#2C2520;--fg:#F6EFE6;--muted:rgba(246,239,230,0.74);--chip-bg:rgba(246,239,230,0.07);--chip-bd:rgba(246,239,230,0.22);--chip-hover:rgba(246,239,230,0.14);--btn-bg:#F6EFE6;--btn-fg:#2B2420;--ic-bg:rgba(43,36,32,0.10);--sec-bd:rgba(246,239,230,0.35);--sec-ic:rgba(246,239,230,0.12);--count:#D9BC8E" aria-labelledby="svc-tratamientos-corporales">
+      <div class="svc-text">
+        <span class="svc-count">6 de 6</span>
+        <h3 class="svc-title" id="svc-tratamientos-corporales">Tratamientos corporales</h3>
+        <p class="svc-tagline">Cuerpo y alma</p>
+        <p class="svc-desc">Tratamientos personalizados que ayudan a mejorar la textura de la piel: eliminar grasa, tonificar, drenaje linfático y mucho más.</p>
+        <ul class="svc-chips" aria-label="Tratamientos de tratamientos corporales">
+          <li><a class="svc-chip" href="servicios/biosphere.html">Biosphere<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li>
+          <li><a class="svc-chip" href="servicios/vela.html">Vela<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li>
+          <li><a class="svc-chip" href="servicios/maderoterapia.html">Maderoterapia<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li>
+          <li><a class="svc-chip" href="servicios/masaje-cuerpo-y-alma.html">Cuerpo y alma<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li>
+        </ul>
+        <div class="svc-actions">
+          <a class="svc-btn svc-btn-primary" href="https://wa.me/34641579467?text=Hola%20Paula%21%20Me%20gustar%C3%ADa%20reservar%20una%20cita%20de%20tratamiento%20corporal%20en%20MORELA%20%E2%9C%A8" target="_blank" rel="noopener">Reservar tratamiento corporal<span class="svc-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span></a>
+          <a class="svc-btn svc-btn-secondary" href="servicios/tratamientos-corporales.html">Ver tratamientos corporales<span class="svc-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span></a>
+        </div>
+      </div>
+      <div class="svc-media">
+        <img class="svc-photo" src="serv-corporales.jpg" alt="Tratamientos corporales en MORELA clínica estética, Vila-real" width="677" height="904" loading="lazy" decoding="async" style="object-position:50% 55%">
+        <span class="svc-badge" aria-hidden="true"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21c-4-3-6-6.4-6-10.2C6 7.2 8.6 4.5 12 3c3.4 1.5 6 4.2 6 7.8 0 3.8-2 7.2-6 10.2Z"/><path d="M12 7.5V21"/><path d="M12 12.5c-1.6-.9-2.7-2.2-3.2-3.8M12 15.5c1.6-.9 2.7-2.2 3.2-3.8"/></svg></span>
+      </div>
+    </article>
+    <!-- SERVICIOS:FIN -->
   </div>
 </section>
 
@@ -2388,7 +2205,7 @@
       requestAnimationFrame(animateRing);
     })();
 
-    document.querySelectorAll('a, button, .service-card, .review-pill').forEach(el => {
+    document.querySelectorAll('a, button, .review-pill').forEach(el => {
       el.addEventListener('mouseenter', () => { cursor.classList.add('expanded'); cursorRing.classList.add('expanded'); });
       el.addEventListener('mouseleave', () => { cursor.classList.remove('expanded'); cursorRing.classList.remove('expanded'); });
     });
@@ -2673,27 +2490,48 @@
   const statsEl = document.getElementById('stats');
   if (statsEl) counterObserver.observe(statsEl);
 
-  /* ---- ACORDEÓN DE SERVICIOS ---- */
-  const accHeaders = document.querySelectorAll('.acc-header');
-
-  accHeaders.forEach(header => {
-    header.addEventListener('click', () => {
-      const item = header.closest('.acc-item');
-      const wasActive = item.classList.contains('active');
-      // Cerrar todos
-      document.querySelectorAll('.acc-item').forEach(i => {
-        i.classList.remove('active');
-        const h = i.querySelector('.acc-header');
-        if (h) h.setAttribute('aria-expanded', 'false');
+  /* ---- SERVICIOS: fichas apiladas ---- */
+  (function () {
+    const stack = document.getElementById('svcStack');
+    if (!stack) return;
+    const cards = Array.from(stack.querySelectorAll('.svc-card'));
+    const nav = document.getElementById('navbar');
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let tops = [];
+    // Cada ficha se queda pegada arriba (un poco más abajo que la anterior,
+    // para que asomen como un mazo). Si una ficha es más alta que la pantalla,
+    // se pega cuando ya se ve entera, así nunca se tapan sus botones.
+    function layout() {
+      const navH = nav ? nav.offsetHeight : 70;
+      const step = window.innerWidth > 760 ? 14 : 8;
+      tops = cards.map((c, i) => {
+        const base = navH + 14 + i * step;
+        const t = Math.min(base, window.innerHeight - c.offsetHeight - 12);
+        c.style.top = t + 'px';
+        return t;
       });
-      // Abrir el pulsado (si estaba cerrado)
-      if (!wasActive) {
-        item.classList.add('active');
-        header.setAttribute('aria-expanded', 'true');
-        setTimeout(() => item.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 60);
+      depth();
+    }
+    // Al tapar una ficha con la siguiente, se encoge y oscurece un poco
+    let ticking = false;
+    function depth() {
+      ticking = false;
+      if (reduce) return;
+      for (let i = 0; i < cards.length - 1; i++) {
+        const c = cards[i], next = cards[i + 1];
+        const h = c.offsetHeight;
+        const p = Math.min(Math.max((tops[i] + h - next.getBoundingClientRect().top) / h, 0), 1);
+        c.style.transform = p > 0 ? `scale(${(1 - p * 0.05).toFixed(4)})` : '';
+        c.style.setProperty('--dim', (p * 0.28).toFixed(3));
       }
-    });
-  });
+    }
+    window.addEventListener('scroll', () => {
+      if (!ticking) { ticking = true; requestAnimationFrame(depth); }
+    }, { passive: true });
+    window.addEventListener('resize', layout);
+    window.addEventListener('load', layout);
+    layout();
+  })();
 
   /* ---- SLIDER SOBRE MÍ (foto ⇄ vídeo) ---- */
   const slider = document.getElementById('aboutSlider');
