@@ -155,7 +155,7 @@ CATS = [
                  media=("video", "serv-vela.mp4", "serv-vela-poster.jpg", 464, 832),
                  desc="Combina luz infrarroja, radiofrecuencia, vacío y masaje con rodillos para reducir la celulitis, remodelar el contorno y reafirmar la piel."),
             dict(slug="maderoterapia", chip="Maderoterapia", name="Maderoterapia", h1=("Madero", "terapia"),
-                 media=("video", "video-maderoterapia.mp4", "video-maderoterapia-poster.jpg", 464, 832),
+                 media=("video", "serv-maderoterapia.mp4", "serv-maderoterapia-poster.jpg", 464, 832),
                  desc="Masaje con utensilios de madera de distintas formas que moldea la figura, ayuda a reducir la grasa localizada y la celulitis y activa la circulación y el drenaje linfático."),
             dict(slug="masaje-cuerpo-y-alma", chip="Cuerpo y alma", name="Masaje cuerpo y alma", h1=("Cuerpo", "y alma"),
                  media=("img", "serv-corporales.jpg", 677, 904, "50% 55%"),
