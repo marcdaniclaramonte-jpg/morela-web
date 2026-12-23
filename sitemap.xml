@@ -42,6 +42,11 @@
     <changefreq>yearly</changefreq>
     <priority>0.2</priority>
   </url>
+  <url>
+    <loc>https://www.morelaestetica.com/blog/microblading-nanopigmentacion-powder-brows.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
   <!-- SERVICIOS -->
   <url>
     <loc>https://www.morelaestetica.com/servicios/cejas.html</loc>

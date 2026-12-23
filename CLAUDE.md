@@ -13,8 +13,10 @@ Web de la clínica estética de Paula Pastor (Vila-real - Castellón). Dominio: 
 index.html                 Home (hero, sobre mí, servicios en acordeón, galería, reseñas, contacto)
 servicios/*.html           Páginas de cada categoría y tratamiento (GENERADAS, no editar a mano)
 tools/servicios.py         Generador de servicios: textos, fotos y enlaces de todos los servicios
-blog/index.html            Índice del blog
-blog/*.html                Artículos (3)
+blog/index.html            Índice del blog (GENERADO por tools/blog.py)
+blog/*.html                Artículos (GENERADOS por tools/blog.py)
+tools/blog.py              Generador del blog: lista POSTS (título, categoría, fecha, foto...)
+tools/blog/<slug>.html     Cuerpo de cada artículo (p, h2, h3, ul, figure)
 aviso-legal.html
 politica-privacidad.html   Incluye la política de cookies (#cookies)
 robots.txt / sitemap.xml   SEO — añadir al sitemap cada página nueva
@@ -30,6 +32,12 @@ googlec7cc2a79253ac666.html  Verificación de Google Search Console. NO BORRAR.
   las URLs de servicios del `sitemap.xml`. Solo usa Python estándar; Vercel no ejecuta nada.
 - El CSS/JS de las fichas de la home está en `index.html` (bloque "SERVICIOS: fichas apiladas").
 - Fotos de servicios: `serv-*.jpg` en la raíz.
+
+## Blog
+- Para un artículo nuevo: crear `tools/blog/<slug>.html` con el cuerpo, añadirlo arriba del todo
+  en `POSTS` de `tools/blog.py` y ejecutar `python3 tools/blog.py`. Regenera índice, artículos
+  (con "También te puede interesar", tiempo de lectura y FAQ para Google) y añade la URL al sitemap.
+- Firma: Paula Pastor. Tono cercano, de tú. Enlazar a las páginas de `servicios/` que correspondan.
 
 ## Imágenes y vídeos
 - Todo en la **raíz** del repo (no hay carpeta `assets/`).
