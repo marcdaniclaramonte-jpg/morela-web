@@ -64,18 +64,6 @@ POSTS = [
         cta_text="Cuéntanos qué efecto buscas y te recomendamos la técnica de pestañas que mejor va con tus ojos y tu día a día.",
         wa_text="Hola Paula! Quiero información sobre las extensiones de pestañas ✨",
     ),
-    dict(
-        slug="depilacion-laser-castellon",
-        cat="Depilación láser", date="2026-06-25",
-        title="Depilación láser en Castellón: preguntas frecuentes",
-        description="¿Duele la depilación láser? ¿Cuántas sesiones necesito? ¿Sirve para mi tipo de piel? Resolvemos las preguntas frecuentes sobre la depilación láser en Castellón.",
-        excerpt="¿Duele? ¿Cuántas sesiones necesito? ¿Sirve para todo tipo de piel? Resolvemos las dudas más habituales sobre la depilación láser.",
-        img=("fotocara.jpeg", 739, 1448, "50% 30%"),
-        alt="Piel cuidada tras depilación láser en Castellón",
-        cta_title="¿Tienes más dudas sobre el láser?",
-        cta_text="Escríbenos y te asesoramos sin compromiso sobre las sesiones que necesitas según tu piel y tu vello.",
-        wa_text="Hola Paula! Quiero información sobre la depilación láser ✨",
-    ),
 ]
 
 MESES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"]

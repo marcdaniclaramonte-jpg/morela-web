@@ -20,6 +20,7 @@ tools/blog/<slug>.html     Cuerpo de cada artículo (p, h2, h3, ul, figure)
 aviso-legal.html
 politica-privacidad.html   Incluye la política de cookies (#cookies)
 robots.txt / sitemap.xml   SEO — añadir al sitemap cada página nueva
+vercel.json                Solo redirecciones 301 de páginas quitadas (p. ej. el artículo de depilación láser → /blog/)
 googlec7cc2a79253ac666.html  Verificación de Google Search Console. NO BORRAR.
 *.jpg / *.jpeg / *.mp4     Imágenes y vídeos, todos en la raíz
 ```
